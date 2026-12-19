@@ -18,11 +18,10 @@
       },
       "source": [
         "# Notebook 01: Bitcoin-Stundendaten laden und prüfen\n",
-        "**Projekt:** Bitcoins Nacht  · **Kapitel 1 (Daten)**\n",
+        "**Projekt:** Bitcoins Nacht  · **Teil 1 Daten**\n",
         "\n",
         "**Ziel:** Wir laden *jede einzelne Stunde* Bitcoin- und Ethereum-Handel seit August 2017 von Binance, das sind ca. 80.000 Stunden pro Coin. Dann prüfen wir, ob die Daten sauber sind. Ein Fehler hier würde alle späteren Tests verfälschen, deshalb nehmen sich gute Quants dafür Zeit.\n",
-        "\n",
-        "Wie gestern: Zellen von oben nach unten mit **Shift + Enter** ausführen."
+        "\n"
       ]
     },
     {
