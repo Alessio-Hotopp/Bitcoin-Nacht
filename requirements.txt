@@ -1,0 +1,9 @@
+# Getestet in Google Colab (Python 3.13)
+pandas==2.2.3
+numpy
+scipy
+statsmodels
+matplotlib
+pyarrow
+requests
+yfinance
