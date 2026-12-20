@@ -37,6 +37,19 @@ Hold-out 01/2025–11/2026 (erst ganz am Ende einmal geöffnet).
   Pro Jahr: in 5 von 8 Jahren positiv, 2018 etwa null, 2019 und 2020 negativ.
 
 
+### Grafiken
+**Ø Rendite je Stunde (New Yorker Zeit, 2017–2024).** Orange = NYSE offen. Auffällig ist 17 Uhr, direkt nach Börsenschluss.
+![Rendite je Stunde](ergebnisse/rendite_je_stunde.png)
+
+**Reality Check:** Die echte beste Stunde (9,43 bp, rot) liegt weit rechts von dem, was die beste von 24 Stunden in 2.000 Zufallswelten erreicht.
+![Reality Check](ergebnisse/reality_check.png)
+
+**Kosten:** Jahresrendite (CAGR) im In-Sample in Abhängigkeit von den Kosten pro Trade. Schon bei ca. 4 bp fallen „Nur Nacht“ und „Nur 17-Uhr-Stunde“ unter null.
+![Break-even](ergebnisse/kosten_breakeven.png)
+
+**Hold-out 2025/26 mit 10 bp Kosten:** Alle Strategien verlieren Geld. Am wenigsten „Nur Wochenende“ (−4 % pro Jahr), weil sie selten handelt; „Nur Nacht“ −54 %, „Nur 17-Uhr-Stunde“ −45 %, Buy-and-Hold −21 %.
+![Hold-out](ergebnisse/holdout_10bp.png)
+
 ## Aufbau
 **Schnellstart:** Wer nur drei Notebooks ansehen möchte: `04_t_test` (Haupttest H1),
 `07_reality_check` (die auffällige 17-Uhr-Stunde) und `10_backtest_holdout` (Kosten und Hold-out).
@@ -71,7 +84,7 @@ Alle Tests, auch die ohne Ergebnis, sind bewusst enthalten. Die Korrekturen für
 | `notebooks/11_oos_robustheit.ipynb` | Out-of-Sample-Tests, Robustheit |
 
 **Außerdem:** `eigener_code/mein_projekt.ipynb` (meine selbst getippte Kurzversion der Analyse),
-`bericht/` (Bericht als PDF), `ergebnisse/` (Grafiken und Tabellen).
+`ergebnisse/` (Grafiken). Der Bericht als PDF folgt in `bericht/`.
 
 ## Ausführen
 1. Notebook in Google Colab öffnen (auf GitHub die Datei anklicken, dann „Open in Colab“ oder
