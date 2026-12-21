@@ -7,7 +7,7 @@ Deflated Sharpe Ratio, Kostenanalyse und einem bis zum Schluss unberührten Hold
 
 **Kurzfassung:** Einen allgemeinen „Nacht-Effekt“ gibt es nicht (H1 nicht signifikant).
 Eine einzelne Stunde (17 Uhr New York, direkt nach Börsenschluss) ist statistisch auffällig und besteht
-auch den vorab festgelegten Hold-out-Test. Mit realistischen Handelskosten ist sie aber **nicht handelbar**.
+auch einen Signifikanztest im Hold-out. Mit realistischen Handelskosten ist sie aber **nicht handelbar**.
 Statistisch echt ist nicht dasselbe wie profitabel.
 
 ## Hypothesen (vor der Analyse festgelegt)
@@ -25,9 +25,11 @@ Hold-out 01/2025–11/2026 (erst ganz am Ende einmal geöffnet).
 - **Stunde 17 Uhr NY:** Ø +9,43 bp im In-Sample, bleibt nach Holm-Korrektur über 24 Stunden signifikant,
   Reality Check p = 0,0015, Deflated Sharpe 0,935 (knapp unter 0,95). Möglicher Mechanismus: tägliche Handelspause
   der CME-Bitcoin-Futures 17–18 Uhr ET.
-- **Vorab festgelegter Hold-out-Test der 17-Uhr-Stunde:** Ø +3,54 bp, t = 2,37, p = 0,018 (Newey-West und
+- **Hold-out-Test der 17-Uhr-Stunde:** Ø +3,54 bp, t = 2,37, p = 0,018 (Newey-West und
   Permutation), unter der Bonferroni-Grenze 0,025 → bestätigt. In der Validierung war sie
   dagegen schwach (+1,60 bp, p = 0,39), und der Effekt ist deutlich kleiner als im In-Sample (9,43 bp).
+  Hinweis: Dass explorative Funde auf neuen Daten geprüft werden, war von Anfang an geplant. Der konkrete Test wurde aber erst
+  schriftlich festgelegt, als der Hold-out-Backtest schon geöffnet war (Stunde und Methode unverändert).
 - **H1 out-of-sample:** Nacht − Tag auch in Validierung (p = 0,53) und Hold-out (p = 0,70) nicht signifikant.
 - **Hold-out-Backtest, nur 17-Uhr-Stunde:** CAGR +13,5 % vor Kosten (Sharpe 1,69, MaxDD −4,5 %),
   aber −45 % mit 10 bp Kosten pro Positionswechsel. Schon ab 2 bp Kosten ist das Ergebnis im Hold-out negativ.
