@@ -10,6 +10,8 @@ Eine einzelne Stunde (17 Uhr New York, direkt nach Börsenschluss) ist statistis
 auch einen Signifikanztest im Hold-out. Mit realistischen Handelskosten ist sie aber **nicht handelbar**.
 Statistisch echt ist nicht dasselbe wie profitabel.
 
+**Bericht (15 Seiten, PDF):** [bericht/bitcoin_nacht_bericht.pdf](bericht/bitcoin_nacht_bericht.pdf)
+
 ## Hypothesen (vor der Analyse festgelegt)
 | | Hypothese | Ergebnis |
 |---|---|---|
@@ -86,7 +88,7 @@ Alle Tests, auch die ohne Ergebnis, sind bewusst enthalten. Die Korrekturen für
 | `notebooks/11_oos_robustheit.ipynb` | Out-of-Sample-Tests, Robustheit |
 
 **Außerdem:** `eigener_code/mein_projekt.ipynb` (meine selbst getippte Kurzversion der Analyse),
-`ergebnisse/` (Grafiken). Der Bericht als PDF folgt in `bericht/`.
+`ergebnisse/` (Grafiken). Der vollständige Bericht (15 Seiten): [`bericht/bitcoin_nacht_bericht.pdf`](bericht/bitcoin_nacht_bericht.pdf).
 
 ## Ausführen
 1. Notebook in Google Colab öffnen (auf GitHub die Datei anklicken, dann „Open in Colab“ oder
