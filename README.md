@@ -10,7 +10,40 @@ Eine einzelne Stunde (17 Uhr New York, direkt nach Börsenschluss) ist statistis
 auch einen Signifikanztest im Hold-out. Mit realistischen Handelskosten ist sie aber **nicht handelbar**.
 Statistisch echt ist nicht dasselbe wie profitabel.
 
-**Bericht (15 Seiten, PDF):** [bericht/bitcoin_nacht_bericht.pdf](bericht/bitcoin_nacht_bericht.pdf)
+**Bericht (9 Seiten, PDF):** [bericht/bitcoin_nacht_bericht.pdf](bericht/bitcoin_nacht_bericht.pdf) · ausführliche Fassung (15 Seiten): [bericht/bitcoin_nacht_bericht_lang.pdf](bericht/bitcoin_nacht_bericht_lang.pdf)
+
+## Regelwerk: Wann ist „Nacht“, und was wird gehandelt?
+Alle Zeiten New Yorker Zeit (NY). In Deutschland meist 6 Stunden später.
+
+| Session | Wann (NY) | Deutsche Zeit (meist) |
+|---|---|---|
+| Tag | 10–16 Uhr an Börsentagen (verkürzte Tage 10–13 Uhr), nur Stunden, in denen die NYSE die ganze Stunde offen ist | 16–22 Uhr |
+| Nacht | 16–10 Uhr zwischen zwei Börsentagen; gehört zum folgenden Börsentag | 22–16 Uhr |
+| Wochenende | Kalendertage ohne Börse: Samstag, Sonntag, Feiertage | ganzer Tag |
+
+| Strategie | Kauf | Verkauf | Trades/Jahr (IS) |
+|---|---|---|---|
+| Buy-and-Hold | einmal | nie | 0 |
+| Nur Nacht | 16 Uhr NY (Börsenschluss) | 10 Uhr NY am nächsten Börsentag; vor dem Wochenende Verkauf um 0 Uhr, Wiedereinstieg am nächsten Börsentag um 0 Uhr | 612 |
+| Nur Wochenende | 0 Uhr NY am ersten Tag ohne Börse | 0 Uhr NY am nächsten Börsentag | 109 |
+| Nacht + Trendfilter | wie „Nur Nacht“, nur wenn der Vortag über dem 50-Tage-Schnitt schloss | wie „Nur Nacht“ | 318 |
+| Nur 17-Uhr-Stunde (explorativ) | jeden Tag 17 Uhr NY (23 Uhr deutsche Zeit) | 18 Uhr NY | 729 |
+
+Position 1 = Bitcoin, 0 = Cash ohne Zins. Kosten: 10 bp bei jedem Positionswechsel (Binance-Spot, Taker),
+also 20 bp für einmal rein und raus. Ein- und Ausstieg zum Stundenbeginn. 1 bp = 0,01 %.
+
+## Kennzahlen im Hold-out 2025/26
+CAGR = Wachstum pro Jahr, Sharpe = Rendite pro Schwankung (pro Jahr), Max. DD = größter Verlust vom Hoch, Calmar = CAGR / |Max. DD|.
+
+| Strategie | CAGR | Sharpe | Max. DD | Calmar | CAGR mit 10 bp |
+|---|---|---|---|---|---|
+| Buy-and-Hold | −21 % | −0,31 | −56 % | −0,38 | −21 % |
+| Nur Nacht | −15 % | −0,39 | −48 % | −0,32 | −54 % |
+| Nur Wochenende | +7 % | 0,43 | −25 % | 0,29 | −4 % |
+| Nacht + Trendfilter | +5 % | 0,36 | −25 % | 0,19 | −24 % |
+| Nur 17-Uhr-Stunde | +13,5 % | 1,69 | −4,5 % | 2,98 | −45 % |
+
+Die In-Sample-Werte stehen im Bericht und in `notebooks/10_backtest_holdout.ipynb`.
 
 ## Hypothesen (vor der Analyse festgelegt)
 | | Hypothese | Ergebnis |
@@ -42,13 +75,16 @@ Hold-out 01/2025–11/2026 (erst ganz am Ende einmal geöffnet).
 
 
 ### Grafiken
+**Kernaussage in einem Bild: Hold-out 2025/26, Wert von 1 USD.** Links ohne Kosten, rechts mit 10 bp pro Trade, gleiche Skala. Die 17-Uhr-Stunde (grün) steigt ohne Kosten stetig, mit Kosten verliert sie fast so stark wie „Nur Nacht“.
+![Hold-out ohne und mit Kosten](ergebnisse/holdout_ohne_mit_kosten.png)
+
 **Ø Rendite je Stunde (New Yorker Zeit, 2017–2024).** Orange = NYSE offen. Auffällig ist 17 Uhr, direkt nach Börsenschluss.
 ![Rendite je Stunde](ergebnisse/rendite_je_stunde.png)
 
 **Reality Check:** Die echte beste Stunde (9,43 bp, rot) liegt weit rechts von dem, was die beste von 24 Stunden in 2.000 Zufallswelten erreicht.
 ![Reality Check](ergebnisse/reality_check.png)
 
-**Kosten:** Jahresrendite (CAGR) im In-Sample in Abhängigkeit von den Kosten pro Trade. Schon bei ca. 4 bp fallen „Nur Nacht“ und „Nur 17-Uhr-Stunde“ unter null.
+**Kosten:** Jahresrendite (CAGR) im In-Sample in Abhängigkeit von den Kosten pro Trade. Schon bei 4 bis 5 bp fallen „Nur Nacht“ und „Nur 17-Uhr-Stunde“ unter null.
 ![Break-even](ergebnisse/kosten_breakeven.png)
 
 **Hold-out 2025/26 mit 10 bp Kosten:** Alle Strategien verlieren Geld. Am wenigsten „Nur Wochenende“ (−4 % pro Jahr), weil sie selten handelt; „Nur Nacht“ −54 %, „Nur 17-Uhr-Stunde“ −45 %, Buy-and-Hold −21 %.
@@ -88,7 +124,7 @@ Alle Tests, auch die ohne Ergebnis, sind bewusst enthalten. Die Korrekturen für
 | `notebooks/11_oos_robustheit.ipynb` | Out-of-Sample-Tests, Robustheit |
 
 **Außerdem:** `eigener_code/mein_projekt.ipynb` (meine selbst getippte Kurzversion der Analyse),
-`ergebnisse/` (Grafiken). Der vollständige Bericht (15 Seiten): [`bericht/bitcoin_nacht_bericht.pdf`](bericht/bitcoin_nacht_bericht.pdf).
+`ergebnisse/` (Grafiken). Der Bericht (9 Seiten): [`bericht/bitcoin_nacht_bericht.pdf`](bericht/bitcoin_nacht_bericht.pdf), ausführliche Fassung: [`bericht/bitcoin_nacht_bericht_lang.pdf`](bericht/bitcoin_nacht_bericht_lang.pdf).
 
 ## Ausführen
 1. Notebook in Google Colab öffnen (auf GitHub die Datei anklicken, dann „Open in Colab“ oder
